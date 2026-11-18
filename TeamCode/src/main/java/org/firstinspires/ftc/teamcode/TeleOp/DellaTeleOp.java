@@ -98,6 +98,8 @@ public class DellaTeleOp extends LinearOpMode {
             bLeft.setPower(drive-rotation+strafe);
 
             telemetry.addData("Shooter Power goal: ", power);
+            telemetry.addData("Modded Power target: ", (power * gamepad2.right_stick_y));
+
             telemetry.addData("Curent Shooter Power: ", Shooter.getPower());
             telemetry.update();
         }
