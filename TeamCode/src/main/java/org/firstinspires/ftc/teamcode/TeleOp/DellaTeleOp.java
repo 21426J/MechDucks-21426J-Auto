@@ -26,7 +26,7 @@ public class DellaTeleOp extends LinearOpMode {
 
     //private boolean aWasPressed = false;
 
-    private int power = 1240;
+    private int power = 1500;
 
     public void runOpMode(){
 
@@ -97,7 +97,8 @@ public class DellaTeleOp extends LinearOpMode {
             bRight.setPower(drive+rotation-strafe);
             bLeft.setPower(drive-rotation+strafe);
 
-            telemetry.addData("Shooter Power: ", power);
+            telemetry.addData("Shooter Power goal: ", power);
+            telemetry.addData("Curent Shooter Power: ", Shooter.getPower());
             telemetry.update();
         }
     }

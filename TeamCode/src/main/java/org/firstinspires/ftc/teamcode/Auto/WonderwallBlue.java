@@ -46,10 +46,10 @@ public class WonderwallBlue extends LinearOpMode{
         bRight= hardwareMap.get(DcMotor.class,"bRight");
         bLeft= hardwareMap.get(DcMotor.class,"bLeft");
 
-        fRight.setDirection(DcMotor.Direction.REVERSE);
-        fLeft.setDirection(DcMotor.Direction.FORWARD);
-        bRight.setDirection(DcMotor.Direction.REVERSE);
-        bLeft.setDirection(DcMotor.Direction.FORWARD);
+        fRight.setDirection(DcMotor.Direction.FORWARD);
+        fLeft.setDirection(DcMotor.Direction.REVERSE);
+        bRight.setDirection(DcMotor.Direction.FORWARD);
+        bLeft.setDirection(DcMotor.Direction.REVERSE);
 
         fLeft.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
         fRight.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
@@ -64,10 +64,10 @@ public class WonderwallBlue extends LinearOpMode{
         waitForStart();
 
         encoderDrive(1, 12, 2);
-        encoderDriveTurn(1, 15, 2, false);
-        encoderDrive(1, 6, 2);
-        encoderDriveTurn(1, 15, 2, true);
-        encoderDrive(1, -8, 2);
+        encoderDriveTurn(1, 18, 2, false);
+        encoderDrive(1, 6,2);
+        encoderDriveTurn(1, 18, 2, true);
+        encoderDrive(1, -7,2);
 
     }
     public void encoderDrive(double speed, double inches, double timeoutS) {
@@ -101,15 +101,15 @@ public class WonderwallBlue extends LinearOpMode{
         int moveCounts = (int) (inches * COUNTS_PER_INCH);
 
         if (right) {
-            fLeft.setTargetPosition(-moveCounts);
-            bLeft.setTargetPosition(-moveCounts);
-            fRight.setTargetPosition(moveCounts);
-            bRight.setTargetPosition(moveCounts);
-        } else {
             fLeft.setTargetPosition(moveCounts);
             bLeft.setTargetPosition(moveCounts);
             fRight.setTargetPosition(-moveCounts);
             bRight.setTargetPosition(-moveCounts);
+        } else {
+            fLeft.setTargetPosition(-moveCounts);
+            bLeft.setTargetPosition(-moveCounts);
+            fRight.setTargetPosition(moveCounts);
+            bRight.setTargetPosition(moveCounts);
         }
 
         fLeft.setMode(DcMotor.RunMode.RUN_TO_POSITION);
