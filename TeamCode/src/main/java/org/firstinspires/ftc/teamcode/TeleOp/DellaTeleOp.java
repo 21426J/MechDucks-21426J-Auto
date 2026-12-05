@@ -92,10 +92,18 @@ public class DellaTeleOp extends LinearOpMode {
             strafe = gamepad1.left_stick_x;
             rotation = gamepad1.right_stick_x;
 
-            fRight.setPower(drive+rotation+strafe);
-            fLeft.setPower(drive-rotation-strafe);
-            bRight.setPower(drive+rotation-strafe);
-            bLeft.setPower(drive-rotation+strafe);
+            double slugPower;
+
+            if (gamepad1.left_bumper){
+                slugPower = 0.5;
+            } else {
+                slugPower = 1;
+            }
+
+            fRight.setPower((drive+rotation+strafe)*slugPower);
+            fLeft.setPower((drive-rotation-strafe)*slugPower);
+            bRight.setPower((drive+rotation-strafe)*slugPower);
+            bLeft.setPower((drive-rotation+strafe)*slugPower);
 
             telemetry.addData("Shooter Power goal: ", power);
             telemetry.addData("Modded Power target: ", (power * gamepad2.right_stick_y));
