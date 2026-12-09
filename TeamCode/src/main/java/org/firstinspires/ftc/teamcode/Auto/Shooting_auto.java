@@ -66,21 +66,7 @@ public class Shooting_auto extends LinearOpMode {
 
         // P2-
         waitForStart();
-
-        //Lever.setPosition(0)n
-        intake.setPower(1);
-        sleep(3000);
-        shooter.setVelocity(1250); // starts shooter
-        sleep(7000);
-        //Lever.setPosition(0.6) \n //sleep(2000) \n //Lever.setPosition(0)
-        Funnel1.setPower(1); //gives the shooter the Balls
-        Funnel2.setPower(1);
-        sleep(10000);
-        shooter.setVelocity(0); // stops shooter
-        intake.setPower(0); //stops everything else
-        Funnel1.setPower(0);
-        Funnel2.setPower(0);
-        encoderDriveTurn(1,15,40,false);
+        encoderDriveTurn(.5,10, 40, false); // Turn 90 degrees Left
     }
 
     public void encoderDrive(double speed, double inches, double timeoutS) {

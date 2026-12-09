@@ -11,7 +11,7 @@ import com.qualcomm.robotcore.hardware.DcMotorEx;
 @Autonomous(name = "Competition_Auto")
 public class Competition_Auto extends LinearOpMode {
     private DcMotorEx shooter;
-    private DcMotor intake, Funnel1, Funnel2;
+    private DcMotor intake, Funnel2;
     private DcMotor fLeft, bLeft, fRight, bRight;
 
     //private Servo Lever;
@@ -34,13 +34,11 @@ public class Competition_Auto extends LinearOpMode {
 
         intake.setDirection(DcMotor.Direction.REVERSE);
 
-        Funnel1 = hardwareMap.get(DcMotor.class, "funnel1");
         Funnel2 = hardwareMap.get(DcMotor.class, "funnel2");
-        Funnel2.setDirection(DcMotorSimple.Direction.REVERSE);
+        Funnel2.setDirection(DcMotorSimple.Direction.FORWARD);
 
         shooter = hardwareMap.get(DcMotorEx.class, "shooter");
         shooter.setZeroPowerBehavior(DcMotorEx.ZeroPowerBehavior.BRAKE);
-        shooter.setMode(DcMotorEx.RunMode.RUN_WITHOUT_ENCODER);
 
         fRight= hardwareMap.get(DcMotor.class,"fRight");
         fLeft= hardwareMap.get(DcMotor.class,"fLeft");
@@ -64,30 +62,28 @@ public class Competition_Auto extends LinearOpMode {
         bRight.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
 
         shooter.setMode(DcMotorEx.RunMode.RUN_WITHOUT_ENCODER);
+        shooter.setDirection(DcMotorSimple.Direction.REVERSE);
         shooter.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
 
         // P2-
         waitForStart();
 
         //Lever.setPosition(0)
-        encoderDrive(1,1,40);
-        intake.setPower(1);
-        Funnel1.setPower(1); //gives the shooter the Balls
-        sleep(3000);
-        Funnel1.setPower(0);
-        shooter.setPower(0.7); // starts shooter
-        sleep(7000);
-        Funnel1.setPower(1);
+        encoderDrive(1,3,40);
+        intake.setPower(.7);
+        shooter.setPower(.75); // starts shooter
+        sleep(6000);
         Funnel2.setPower(1);
-        sleep(10000);
-        shooter.setVelocity(0); // stops shooter
+        sleep(7000);
+        shooter.setPower(0); // stops shooter
         intake.setPower(0); //stops everything else
-        Funnel1.setPower(0);
         Funnel2.setPower(0);
-        encoderDriveTurn(1,12,40,false);
-        encoderDrive(1,38,40);
-        encoderDriveTurn(1,12,40,true);
+        encoderDriveTurn(1,10,40,false);
+        encoderDrive(1,35,40);
+        encoderDriveTurn(1,10,40,true);
         encoderDrive(1,75,40);
+        encoderDriveTurn(1,8,40,false);
+        encoderDrive(1,20,40);
     }
 
     public void encoderDrive(double speed, double inches, double timeoutS) {

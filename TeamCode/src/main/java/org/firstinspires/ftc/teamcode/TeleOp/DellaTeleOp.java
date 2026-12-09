@@ -12,9 +12,8 @@ import com.qualcomm.robotcore.hardware.Servo;
 public class DellaTeleOp extends LinearOpMode {
     private DcMotorEx Shooter;
 
-    private DcMotor Intake;
-    private DcMotor Funnel1;
-    private DcMotor Funnel2;
+    private DcMotorEx Intake;
+    private DcMotorEx Funnel2;
 
     private DcMotor fRight;
     private DcMotor fLeft;
@@ -24,19 +23,16 @@ public class DellaTeleOp extends LinearOpMode {
     private boolean wasUpPressed = false;
     private boolean wasDownPressed = false;
 
-    //private boolean aWasPressed = false;
-
     private int power = 1500;
 
     public void runOpMode(){
 
-        Intake = hardwareMap.get(DcMotor.class, "intake");
-
+        Intake = hardwareMap.get(DcMotorEx.class, "intake");
+        Intake.setZeroPowerBehavior(DcMotorEx.ZeroPowerBehavior.BRAKE);
+        Intake.setMode(DcMotorEx.RunMode.RUN_WITHOUT_ENCODER);
         Intake.setDirection(DcMotor.Direction.REVERSE);
 
-        Funnel1 = hardwareMap.get(DcMotor.class, "funnel1");
-        Funnel2 = hardwareMap.get(DcMotor.class, "funnel2");
-        Funnel2.setDirection(DcMotorSimple.Direction.REVERSE);
+        Funnel2 = hardwareMap.get(DcMotorEx.class, "funnel2");
 
         Shooter = hardwareMap.get(DcMotorEx.class, "shooter");
         Shooter.setZeroPowerBehavior(DcMotorEx.ZeroPowerBehavior.BRAKE);
@@ -56,8 +52,8 @@ public class DellaTeleOp extends LinearOpMode {
         while (opModeIsActive()){
 //----------------INTAKE--------------------
 
-            Intake.setPower(gamepad2.left_stick_y);
-            Funnel1.setPower(gamepad2.left_stick_y);
+            Intake.setVelocity(gamepad2.left_stick_y*500);
+
 //----------------SHOOTER---------------------
             if (gamepad2.dpad_up && !wasUpPressed) {
                 power += 50; // Increase power by 100
@@ -75,11 +71,9 @@ public class DellaTeleOp extends LinearOpMode {
 
 //----------------FUNNEL WHEELS-------------------
             if (gamepad2.a) {
-                Funnel1.setPower(1);
-                Funnel2.setPower(1);
+                Funnel2.setVelocity(1000);
 
             } else{
-                Funnel1.setPower(0);
                 Funnel2.setPower(0);
 
             }
