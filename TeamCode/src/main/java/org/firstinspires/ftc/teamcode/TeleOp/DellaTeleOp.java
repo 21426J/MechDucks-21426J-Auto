@@ -23,7 +23,7 @@ public class DellaTeleOp extends LinearOpMode {
     private boolean wasUpPressed = false;
     private boolean wasDownPressed = false;
 
-    private int power = 1500;
+    private int power = 1350;
 
     public void runOpMode(){
 
