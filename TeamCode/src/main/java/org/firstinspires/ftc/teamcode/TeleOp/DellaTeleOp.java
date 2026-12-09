@@ -23,7 +23,7 @@ public class DellaTeleOp extends LinearOpMode {
     private boolean wasUpPressed = false;
     private boolean wasDownPressed = false;
 
-    private int power = 980;
+    private int power = 900;
 
     public void runOpMode(){
 
@@ -53,7 +53,7 @@ public class DellaTeleOp extends LinearOpMode {
         while (opModeIsActive()){
 //----------------INTAKE--------------------
 
-            Intake.setVelocity(gamepad2.left_stick_y*500);
+            Intake.setVelocity(gamepad2.left_stick_y*700);
 
 //----------------SHOOTER---------------------
 /*            if (gamepad2.dpad_up && !wasUpPressed) {

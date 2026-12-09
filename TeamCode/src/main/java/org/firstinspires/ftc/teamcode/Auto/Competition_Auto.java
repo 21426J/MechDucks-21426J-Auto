@@ -70,20 +70,20 @@ public class Competition_Auto extends LinearOpMode {
 
         //Lever.setPosition(0)
         encoderDrive(1,3,40);
-        intake.setPower(.7);
-        shooter.setPower(.75); // starts shooter
-        sleep(6000);
+        intake.setPower(.5);
+        shooter.setPower(.50); // starts shooter
+        sleep(3000);
         Funnel2.setPower(1);
         sleep(7000);
         shooter.setPower(0); // stops shooter
         intake.setPower(0); //stops everything else
         Funnel2.setPower(0);
-        encoderDriveTurn(1,10,40,false);
+        encoderDriveTurn(1,12,40,false);
         encoderDrive(1,35,40);
         encoderDriveTurn(1,10,40,true);
-        encoderDrive(1,75,40);
-        encoderDriveTurn(1,8,40,false);
-        encoderDrive(1,20,40);
+        encoderDrive(1,65,40);
+        encoderDriveTurn(1,10,40,false);
+        encoderDrive(1,10,40);
     }
 
     public void encoderDrive(double speed, double inches, double timeoutS) {
