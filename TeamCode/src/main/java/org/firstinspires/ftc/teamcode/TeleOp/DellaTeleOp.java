@@ -36,6 +36,7 @@ public class DellaTeleOp extends LinearOpMode {
 
         Shooter = hardwareMap.get(DcMotorEx.class, "shooter");
         Shooter.setZeroPowerBehavior(DcMotorEx.ZeroPowerBehavior.BRAKE);
+        Shooter.setDirection(DcMotorSimple.Direction.REVERSE);
         Shooter.setMode(DcMotorEx.RunMode.RUN_WITHOUT_ENCODER);
 
         fRight= hardwareMap.get(DcMotor.class,"fRight");
@@ -55,19 +56,24 @@ public class DellaTeleOp extends LinearOpMode {
             Intake.setVelocity(gamepad2.left_stick_y*500);
 
 //----------------SHOOTER---------------------
-            if (gamepad2.dpad_up && !wasUpPressed) {
-                power += 50; // Increase power by 100
+/*            if (gamepad2.dpad_up && !wasUpPressed) {
+                power += 50; // Increase power by 50
             }
             // Update the tracking variable to remember this frame's state
             wasUpPressed = gamepad2.dpad_up;
 
             // --- DPAD DOWN LOGIC ---
-            if (gamepad2.dpad_down && !wasDownPressed && (power-100 != 0)) {
-                power -= 50; // Decrease power by 100
+            if (gamepad2.dpad_down && !wasDownPressed && (power-50 != 0)) {
+                power -= 50; // Decrease power by 50
             }
-            wasDownPressed = gamepad2.dpad_down;
 
-            Shooter.setVelocity(power*gamepad2.right_stick_y);
+            wasDownPressed = gamepad2.dpad_down; */
+
+            if (gamepad2.right_bumper){
+                Shooter.setVelocity(power);
+            } else{
+                Shooter.setVelocity(0);
+            }
 
 //----------------FUNNEL WHEELS-------------------
             if (gamepad2.a) {
