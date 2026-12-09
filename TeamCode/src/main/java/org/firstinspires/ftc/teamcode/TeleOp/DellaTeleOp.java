@@ -23,7 +23,7 @@ public class DellaTeleOp extends LinearOpMode {
     private boolean wasUpPressed = false;
     private boolean wasDownPressed = false;
 
-    private int power = 1350;
+    private int power = 980;
 
     public void runOpMode(){
 
@@ -77,7 +77,7 @@ public class DellaTeleOp extends LinearOpMode {
 
 //----------------FUNNEL WHEELS-------------------
             if (gamepad2.a) {
-                Funnel2.setVelocity(1000);
+                Funnel2.setVelocity(1750);
 
             } else{
                 Funnel2.setPower(0);
