@@ -8,7 +8,7 @@ import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.Servo;
 
 
-@TeleOp (name = "DellaTeleOp(Backup)")
+@TeleOp (name = "DellaTeleOp")
 public class DellaTeleOp extends LinearOpMode {
     private DcMotorEx Shooter;
 
@@ -23,7 +23,7 @@ public class DellaTeleOp extends LinearOpMode {
     private boolean wasUpPressed = false;
     private boolean wasDownPressed = false;
 
-    private int power = 900;
+    private int power = 700;
 
     public void runOpMode(){
 
@@ -32,7 +32,7 @@ public class DellaTeleOp extends LinearOpMode {
         Intake.setMode(DcMotorEx.RunMode.RUN_WITHOUT_ENCODER);
         Intake.setDirection(DcMotor.Direction.REVERSE);
 
-        Funnel2 = hardwareMap.get(DcMotorEx.class, "funnel2");
+        Funnel2 = hardwareMap.get(DcMotorEx.class, "funnel");
 
         Shooter = hardwareMap.get(DcMotorEx.class, "shooter");
         Shooter.setZeroPowerBehavior(DcMotorEx.ZeroPowerBehavior.BRAKE);
@@ -76,13 +76,9 @@ public class DellaTeleOp extends LinearOpMode {
             }
 
 //----------------FUNNEL WHEELS-------------------
-            if (gamepad2.a) {
-                Funnel2.setVelocity(1750);
 
-            } else{
-                Funnel2.setPower(0);
+                Funnel2.setVelocity(1750*gamepad2.right_stick_y);
 
-            }
 
 //----------------DRIVE-------------------
             double drive;
@@ -106,9 +102,10 @@ public class DellaTeleOp extends LinearOpMode {
             bLeft.setPower((drive-rotation+strafe)*slugPower);
 
             telemetry.addData("Shooter Power goal: ", power);
-            telemetry.addData("Modded Power target: ", (power * gamepad2.right_stick_y));
+            telemetry.addData("Modded Power target: ", (power));
+            telemetry.addData("Curent Shooter Power: ", Shooter.getVelocity());
+            telemetry.addLine("In case of power malfunction, hit the funnel button @ 1100");
 
-            telemetry.addData("Curent Shooter Power: ", Shooter.getPower());
             telemetry.update();
         }
     }
