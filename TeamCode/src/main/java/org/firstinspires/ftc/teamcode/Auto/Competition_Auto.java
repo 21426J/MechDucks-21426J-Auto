@@ -69,15 +69,16 @@ public class Competition_Auto extends LinearOpMode {
         waitForStart();
 
         //Lever.setPosition(0)
-        encoderDrive(1,3,40);
         intake.setPower(.5);
-        shooter.setPower(.6); // starts shooter
+        shooter.setPower(.70); // starts shooter
         sleep(3000);
         Funnel2.setPower(1);
         sleep(7000);
         shooter.setPower(0); // stops shooter
         intake.setPower(0); //stops everything else
         Funnel2.setPower(0);
+
+        encoderDrive(1,3,40);
         encoderDriveTurn(1,12,40,false);
         encoderDrive(1,35,40);
         encoderDriveTurn(1,10,40,true);
